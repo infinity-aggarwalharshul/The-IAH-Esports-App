@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The IAH Esports | The CHAVPK (ChitraHarshaVPK Krīḍā-Tejas) — AI &amp; Esports Ecosystem</title>
-  <meta name="description" content="The IAH Esports powered by The CHAVPK (ChitraHarshaVPK Krīḍā-Tejas). LangGraph AI Agent, PC/PS5/Mobile Esports Tournaments, Live Currency &amp; CHC Crypto Monitoring, SEO Blogs &amp; Quantum-Encrypted Cloud." />
-  <meta name="keywords" content="The IAH Esports, The CHAVPK, ChitraHarshaVPK, Esports India, LangGraph AI Agent, PC PS5 Mobile Gaming, CHC Cryptocurrency, Made in India" />
+  <title>The IAH Esports | The CHAVPK — Esports Demo</title>
+  <meta name="description" content="The IAH Esports and CHAVPK esports demo: PC, PS5 and mobile gaming content, local chat and currency demonstrations, and optional Firebase authentication with realtime presence." />
+  <meta name="keywords" content="The IAH Esports, The CHAVPK, Esports India, PC PS5 Mobile Gaming, Firebase realtime presence, Made in India" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="The IAH Esports × The CHAVPK Krīḍā-Tejas" />
-  <meta property="og:description" content="High-octane gaming content, LangGraph AI Agent, live currency tracking, and CHAVPK Esports tournament infrastructure." />
+  <meta property="og:description" content="PC, PS5 and mobile gaming content with local demo tools and optional Firebase authentication and realtime presence." />
   <meta property="og:type" content="website" />
   <script type="application/ld+json">
   {
@@ -17,12 +17,13 @@
     "name": "The IAH Esports - The CHAVPK (ChitraHarshaVPK Krida-Tejas)",
     "founder": "Infinity Aggarwal Harshul",
     "url": "https://www.youtube.com/@TheIAHEsports",
-    "description": "Multi-platform esports, tech gear reviews, and LangGraph AI ecosystem managed by CHAVPK Esports."
+    "description": "Multi-platform esports content with local demo tools and optional Firebase authentication and realtime presence."
   }
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./firebase-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -95,15 +96,15 @@
     <div class="flex items-center gap-3 flex-wrap">
       <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        System: <span id="sysVersion">v4.2.0-Quantum</span> (Silent Auto-Update Active)
+        System: <span id="sysVersion">v4.3.0</span> (Static build • manual updates)
       </span>
       <span class="text-slate-400 hidden sm:inline">|</span>
-      <span class="text-cyan-300" id="offlineBadge">Online &amp; Offline Cache Ready</span>
+      <span class="text-cyan-300" id="offlineBadge">Local demo • Firebase not configured</span>
       <span class="text-slate-400 hidden md:inline">|</span>
-      <span class="text-amber-300 hidden md:inline" id="nlpSilentCounter">Silent NLP Training: 1,420 interactions</span>
+      <span class="text-amber-300 hidden md:inline" id="nlpSilentCounter">Demo interactions: 1,420</span>
     </div>
     <div class="flex items-center gap-3">
-      <span class="text-slate-400">Anti-Theft: <strong id="antiTheftTop" class="text-emerald-400">Armed</strong></span>
+      <span class="text-slate-400">Local Demo Lock: <strong id="antiTheftTop" class="text-emerald-400">Armed</strong></span>
       <span class="text-slate-400">Made in India 🇮🇳</span>
     </div>
   </div>
@@ -141,9 +142,9 @@
       <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300">
         <a href="#home" class="hover:text-cyan-300 transition">Home</a>
         <a href="#esports" class="hover:text-cyan-300 transition">Esports &amp; Gear</a>
-        <a href="#langgraph" class="hover:text-cyan-300 transition">LangGraph AI</a>
-        <a href="#currency" class="hover:text-cyan-300 transition">Live Currency</a>
-        <a href="#blogs" class="hover:text-cyan-300 transition">SEO Blogs</a>
+        <a href="#langgraph" class="hover:text-cyan-300 transition">Chat Demo</a>
+        <a href="#currency" class="hover:text-cyan-300 transition">Currency Demo</a>
+        <a href="#blogs" class="hover:text-cyan-300 transition">Articles</a>
         <a href="#contact" class="hover:text-cyan-300 transition">Contact Us</a>
       </nav>
 
@@ -155,6 +156,9 @@
         <button id="openAuthModalBtn" type="button"
           class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-lg shadow-cyan-500/20 transition">
           Register / Login
+        </button>
+        <button id="signOutBtn" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200 hover:text-white">
+          Sign out
         </button>
       </div>
     </div>
@@ -213,8 +217,8 @@
           <!-- 10 Trillion SQL & BigQuery Console -->
           <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-xs text-cyan-300">10 Trillion SQL / BigQuery Console</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Quantum Indexed</span>
+              <span class="font-semibold text-xs text-cyan-300">Sample Data Query Demo</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Local preset data</span>
             </div>
             <select id="sqlPresetSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
               <option value="dept">SELECT department, headcount, monthly_inr FROM chavpk_payroll;</option>
@@ -222,7 +226,7 @@
               <option value="crypto">SELECT asset, rate_inr, blockchain_hash FROM chavpk_ledger;</option>
             </select>
             <button type="button" id="runSqlBtn" class="w-full py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
-              Execute Quantum SQL Query
+              Show Sample Query Result
             </button>
             <pre id="sqlOutputBox" class="p-2 rounded-lg bg-slate-950 text-[11px] text-emerald-300 overflow-x-auto max-h-36">Ready. Select a query and click Execute.</pre>
           </div>
@@ -234,7 +238,7 @@
             <div class="flex justify-between"><span>Monthly Budget:</span><strong class="text-cyan-300">₹2.26 Crore</strong></div>
             <div class="flex justify-between"><span>Annual Budget:</span><strong class="text-emerald-300">₹27.12 Crore</strong></div>
             <button type="button" onclick="openPortalModal('admin')" class="mt-2 w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-xs">
-              Open Full 18-Department Ledger &amp; Auto-Pay
+              Open Sample 18-Department Ledger
             </button>
           </div>
         </div>
@@ -242,8 +246,8 @@
         <!-- TAB 2: REAL-WORLD PROBLEM SOLVER & 3D MODELING -->
         <div id="drawer-tab-solver" class="drawer-tab-panel hidden space-y-4">
           <div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/25 space-y-2">
-            <h3 class="font-bold text-cyan-300 text-sm">Real-World Problem Solver</h3>
-            <p class="text-xs text-slate-400">Solve real-world esports logistics, hardware bottlenecks, and 3D arena/gear prototyping.</p>
+            <h3 class="font-bold text-cyan-300 text-sm">Illustrative Solver Demo</h3>
+            <p class="text-xs text-slate-400">Generate sample suggestions for esports logistics, hardware, and 3D arena/gear prototyping; no real-world systems are changed.</p>
             <label class="block text-xs text-slate-300 font-medium">Problem Domain</label>
             <select id="solverDomain" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
               <option value="latency">Tournament Network &amp; Ping Optimization</option>
@@ -287,16 +291,16 @@
                 <option value="CHC">CHC (Token)</option>
               </select>
             </div>
-            <p class="text-[11px] text-slate-400">Note: Download Client is disabled across all tiers per security policy.</p>
+            <p class="text-[11px] text-amber-300">Illustrative plans only. No account entitlements or paid services are provisioned.</p>
 
             <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1">
               <div class="flex justify-between font-bold text-white"><span>Starter (Free)</span><span class="text-emerald-400">Free</span></div>
-              <p class="text-[11px] text-slate-400">24/7 AI Chatbot, SEO Blogs, Live Currency Tracker, Offline Cache.</p>
+              <p class="text-[11px] text-slate-400">Local chat demo, sample articles, preset currency rates, and browser-local preferences.</p>
             </div>
 
             <div class="p-2.5 rounded-lg bg-slate-950 border border-cyan-500/40 space-y-2">
               <div class="flex justify-between font-bold text-cyan-300"><span>IAH Pro Gamer</span><span id="proPriceDisplay">₹499 / mo</span></div>
-              <p class="text-[11px] text-slate-400">LangGraph Multi-Agent, 3D Modeler, Cloud Vault (100 GB), Priority Tournaments.</p>
+              <p class="text-[11px] text-slate-400">Illustrative plan only; no AI service, hosted vault, tournament service, or checkout is connected.</p>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="triggerPayment('IAH Pro Gamer', 499, 'UPI')" class="py-1.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">
                   ChitraHarsha VPK Pay
@@ -309,7 +313,8 @@
 
             <div class="p-2.5 rounded-lg bg-slate-950 border border-fuchsia-500/40 space-y-2">
               <div class="flex justify-between font-bold text-fuchsia-300"><span>CHAVPK Esports Studio</span><span id="entPriceDisplay">₹2,499 / mo</span></div>
-              <p class="text-[11px] text-slate-400">Full 10T SQL Analytics, Quantum Blockchain Encryption, Team Roster Ops.</p>
+              <p class="text-[11px] text-slate-400">Illustrative plan only; enterprise analytics, encryption, roster operations, and checkout are not provided.</p>
+              <p class="text-[10px] text-amber-300">Demo buttons do not charge or process payments.</p>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="triggerPayment('CHAVPK Esports Studio', 2499, 'UPI')" class="py-1.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px]">
                   ChitraHarsha VPK Pay
@@ -325,15 +330,15 @@
         <!-- TAB 4: ANTI-THEFT, SILENT AUTO-UPDATE & OFFLINE/SECURITY -->
         <div id="drawer-tab-security" class="drawer-tab-panel hidden space-y-3">
           <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-2.5">
-            <h3 class="font-bold text-emerald-300 text-sm">Anti-Theft &amp; Quantum Shield</h3>
+            <h3 class="font-bold text-emerald-300 text-sm">Browser Security Controls Demo</h3>
             <div class="flex items-center justify-between text-xs">
-              <span>Anti-Theft Device Lock</span>
+              <span>Simulated Device Lock</span>
               <button type="button" id="toggleAntiTheftBtn" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">
                 Armed
               </button>
             </div>
             <div class="flex items-center justify-between text-xs">
-              <span>Silent Auto-Update Engine</span>
+              <span>Manual Update Notice</span>
               <button type="button" id="forceSilentUpdateBtn" class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold">
                 Check Now
               </button>
@@ -345,10 +350,10 @@
               </button>
             </div>
             <div class="p-2 rounded-lg bg-slate-950 text-[11px] text-slate-300 space-y-1">
-              <div>• Dark Web Monitor: <span class="text-emerald-400">0 Breaches</span></div>
-              <div>• Malware &amp; Phishing Guard: <span class="text-emerald-400">Active</span></div>
-              <div>• Blockchain Ledger: <span class="text-cyan-300 font-mono">0xCHAVPK99A7F2...E4</span></div>
-              <div>• Data Compression: <span class="text-amber-300">68% Avg Size Reduction</span></div>
+              <div>• Dark Web Monitor: <span class="text-amber-300">Not connected</span></div>
+              <div>• Malware &amp; Phishing Guard: <span class="text-amber-300">Not provided</span></div>
+              <div>• Blockchain Ledger: <span class="text-amber-300">Not connected</span></div>
+              <div>• File Compression: <span class="text-amber-300">Not performed</span></div>
             </div>
           </div>
         </div>
@@ -371,11 +376,11 @@
             The IAH Esports <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300">× The CHAVPK</span>
           </h1>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            <strong>ChitraHarshaVPK Krīḍā-Tejas (क्रीडा-तेजस्)</strong> — Your futuristic destination for high-octane PC, PlayStation (PS5), and Mobile gaming, powered by a <strong>LangGraph Industry &amp; Market-Ready AI Agent</strong>, silent self-training NLP, quantum-encrypted cloud storage, and live currency monitoring.
+            <strong>ChitraHarshaVPK Krīḍā-Tejas (क्रीडा-तेजस्)</strong> — PC, PlayStation (PS5), and Mobile gaming content with local chat, currency, and file-vault demonstrations. Firebase Authentication and realtime presence are optional and require project configuration.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="#langgraph" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm hover:opacity-95 transition">
-              Launch LangGraph AI Agent
+              Try Local Chat Demo
             </a>
             <button type="button" onclick="document.getElementById('drawerOpenBtn').click()" class="px-5 py-2.5 rounded-xl bg-slate-900 border border-fuchsia-500/40 text-fuchsia-300 font-semibold text-sm hover:bg-fuchsia-500/15 transition">
               ☰ Open Solver &amp; Freemium
@@ -389,9 +394,9 @@
         <!-- Live Telemetry Summary Card -->
         <div class="lg:col-span-5 grid grid-cols-2 gap-3">
           <div class="p-4 rounded-2xl bg-slate-950/80 border border-cyan-500/25">
-            <div class="text-xs text-slate-400">LangGraph Engine</div>
-            <div class="font-display font-bold text-xl text-cyan-300 mt-1">5-Node DAG</div>
-            <div class="text-[11px] text-emerald-400 mt-1">Silent NLP Active</div>
+            <div class="text-xs text-slate-400">Chat Flow Demo</div>
+            <div class="font-display font-bold text-xl text-cyan-300 mt-1">5-Step Flow</div>
+            <div class="text-[11px] text-emerald-400 mt-1">Scripted local responses</div>
           </div>
           <div class="p-4 rounded-2xl bg-slate-950/80 border border-fuchsia-500/25">
             <div class="text-xs text-slate-400">Platforms Covered</div>
@@ -399,14 +404,14 @@
             <div class="text-[11px] text-slate-300 mt-1">@TheIAHEsports</div>
           </div>
           <div class="p-4 rounded-2xl bg-slate-950/80 border border-amber-500/25">
-            <div class="text-xs text-slate-400">CHC Token Peg</div>
+            <div class="text-xs text-slate-400">CHC Sample Rate</div>
             <div class="font-display font-bold text-xl text-amber-300 mt-1">₹125.00</div>
-            <div class="text-[11px] text-emerald-400 mt-1">Blockchain Verified</div>
+            <div class="text-[11px] text-emerald-400 mt-1">Sample value only</div>
           </div>
           <div class="p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/25">
-            <div class="text-xs text-slate-400">Cloud &amp; Offline</div>
+            <div class="text-xs text-slate-400">Browser Vault Demo</div>
             <div class="font-display font-bold text-xl text-emerald-300 mt-1" id="vaultCountHero">2 Files</div>
-            <div class="text-[11px] text-slate-300 mt-1">68% Compressed</div>
+            <div class="text-[11px] text-slate-300 mt-1">Metadata only</div>
           </div>
         </div>
       </div>
@@ -433,14 +438,14 @@
     <!-- SECTION 2: LANGGRAPH AI AGENT, 24/7 CHATBOT, MULTIMODAL UPLOAD & HARDWARE ACCESS -->
     <section id="langgraph" class="space-y-6">
       <div>
-        <h2 class="font-display font-bold text-2xl text-white">LangGraph AI Agent &amp; Multimodal Hardware Hub</h2>
-        <p class="text-sm text-slate-400">Industry-ready stateful agent graph with 24/7 Chatbot, silent NLP training, file cloud vault, mic, camera &amp; GPS.</p>
+        <h2 class="font-display font-bold text-2xl text-white">Local Chatbot Demo &amp; Multimodal Browser APIs</h2>
+        <p class="text-sm text-slate-400">Scripted local responses, optional microphone input, browser camera/GPS access, and a local metadata-only file vault. No external AI service is connected.</p>
       </div>
 
       <!-- LangGraph Visual Pipeline -->
       <div class="p-4 rounded-2xl neon-border bg-panel/90">
         <div class="text-xs font-semibold text-cyan-300 mb-3 flex items-center justify-between">
-          <span>LangGraph Execution Graph (StateGraph)</span>
+          <span>Local Response Flow Demo</span>
           <span id="lgStatusLabel" class="text-emerald-400">Idle — Ready for Prompt</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
@@ -473,7 +478,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="font-bold text-white text-sm flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              24/7 LangGraph AI Chatbot &amp; Live Voice
+              Local Chatbot Demo &amp; Voice Input
             </div>
             <div class="flex items-center gap-2">
               <select id="transcriptLang" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-cyan-300">
@@ -490,12 +495,12 @@
 
           <div id="chatMessages" class="flex-1 min-h-[240px] max-h-[300px] overflow-y-auto space-y-3 p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm">
             <div class="p-3 rounded-xl bg-slate-900 border border-cyan-500/20 text-slate-200">
-              <strong class="text-cyan-300">IAH-CHAVPK LangGraph Agent:</strong> Namaste! I am your 24/7 AI strategist. Ask about PC/PS5/Mobile tournament brackets, gear specs, CHC crypto, or test my multimodal sensors. Every interaction silently refines my NLP model.
+              <strong class="text-cyan-300">IAH-CHAVPK Demo:</strong> Namaste! This local demo uses scripted responses and does not connect to an AI service or train a model. Try a question about PC/PS5/Mobile gaming or sample currency values.
             </div>
           </div>
 
           <form id="chatForm" class="flex gap-2">
-            <input id="chatInput" type="text" placeholder="Ask LangGraph AI (e.g., Best PS5 tournament settings, CHC rate, or latency fix)..."
+            <input id="chatInput" type="text" placeholder="Try the local chat demo (e.g., PS5 settings or sample currency)..."
               class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-cyan-400 focus:outline-none" />
             <button type="submit" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm">
               Send
@@ -508,13 +513,13 @@
           <!-- File Upload & Cloud Storage Vault -->
           <div class="rounded-2xl neon-border bg-panel/90 p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-white text-sm">Cloud Storage Vault &amp; Compressor</h3>
+              <h3 class="font-bold text-white text-sm">Local Storage Vault Demo</h3>
               <span class="text-[11px] text-emerald-400">Audio • Video • Image • PDF</span>
             </div>
             <label class="block border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-xl p-4 text-center cursor-pointer bg-slate-950/60 transition">
               <input id="cloudFileInput" type="file" multiple accept="audio/*,video/*,image/*,.pdf,.txt,.json,.csv" class="hidden" />
               <div class="text-xs font-semibold text-cyan-300">Click to Upload Audio, Video, Image, or Docs</div>
-              <div class="text-[11px] text-slate-400 mt-1">Auto-compressed &amp; encrypted with Blockchain hash</div>
+              <div class="text-[11px] text-slate-400 mt-1">Demo only: file names and metadata stay in this browser</div>
             </label>
             <div id="cloudVaultList" class="space-y-2 max-h-36 overflow-y-auto text-xs"></div>
           </div>
@@ -543,11 +548,11 @@
     <section id="currency" class="space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-display font-bold text-2xl text-white">Live Currency &amp; CHC Crypto Monitoring</h2>
-          <p class="text-sm text-slate-400">Real-time INR, global fiat, BTC/ETH &amp; ChitraHarsha Cryptocurrency (CHC) tracking.</p>
+          <h2 class="font-display font-bold text-2xl text-white">Sample Currency Converter &amp; CHC Ticker Demo</h2>
+          <p class="text-sm text-slate-400">Preset rates and a simulated CHC ticker; this demo does not fetch live market prices.</p>
         </div>
         <button type="button" id="toggleLiveTickBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
-          ● Live Monitoring: ON
+          ● Simulated Ticker: ON
         </button>
       </div>
 
@@ -596,7 +601,7 @@
         </div>
 
         <div class="lg:col-span-7 rounded-2xl neon-border bg-panel/90 p-5">
-          <div class="text-xs font-semibold text-slate-300 mb-2">Live INR Benchmark Trend (USD / EUR / CHC)</div>
+          <div class="text-xs font-semibold text-slate-300 mb-2">Sample INR Rate History (USD / EUR / CHC)</div>
           <div class="relative h-64">
             <canvas id="currencyChart"></canvas>
           </div>
@@ -607,8 +612,8 @@
     <!-- SECTION 4: SEO-RANKED 1500+ WORD BLOGS WITH INNOVATIVE IMAGES -->
     <section id="blogs" class="space-y-6">
       <div>
-        <h2 class="font-display font-bold text-2xl text-white">SEO-Ranked Esports &amp; AI Blogs (1,500+ Words)</h2>
-        <p class="text-sm text-slate-400">Deep-dive articles with innovative visuals, schema markup, and full reader mode.</p>
+        <h2 class="font-display font-bold text-2xl text-white">Sample Esports &amp; Technology Articles</h2>
+        <p class="text-sm text-slate-400">Sample editorial content for the reader demo; technical and business claims in sample articles are illustrative.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
@@ -619,14 +624,14 @@
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="flex items-center gap-2 text-[11px] font-semibold">
-                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">SEO Score: 98/100</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Sample article</span>
                 <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">1,520+ Words</span>
               </div>
               <h3 class="font-display font-bold text-lg text-white">
                 The Future of Indian Esports: LangGraph AI Agents, Cross-Play &amp; CHAVPK Tournament Architecture
               </h3>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Explore how Infinity Aggarwal Harshul’s The IAH Esports and CHAVPK Esports combine PC, PS5, and Mobile competitive frameworks with real-time LangGraph orchestration...
+                Sample editorial concept for PC, PS5, and Mobile competitive frameworks; no LangGraph service is connected...
               </p>
             </div>
             <button type="button" onclick="openBlogModal(0)" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
@@ -642,7 +647,7 @@
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="flex items-center gap-2 text-[11px] font-semibold">
-                <span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300">SEO Score: 97/100</span>
+                <span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300">Sample article</span>
                 <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">1,510+ Words</span>
               </div>
               <h3 class="font-display font-bold text-lg text-white">
@@ -709,23 +714,24 @@
 
       <!-- Registration Form (All PDF Fields + 18+ Departments) -->
       <form id="registerForm" class="space-y-3 text-xs">
+        <p class="text-slate-400">For privacy, address, phone, ID-proof and bank fields are optional and are not sent to Firebase. Only display name, email, password, and department are used for registration.</p>
         <div class="grid sm:grid-cols-2 gap-3">
-          <input id="regUser" required placeholder="Username (Email / Mobile No.)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regUser" required placeholder="Display Name" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
           <input id="regPass" type="password" required minlength="8" maxlength="16" placeholder="Create Password (min 8 chars)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regAddr" required placeholder="Address / Street" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regCity" required placeholder="City" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regState" required placeholder="State" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regPin" required placeholder="Pin Code" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regMobile" required placeholder="Mobile Number" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regAddr" placeholder="Optional Address / Street" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regCity" placeholder="Optional City" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regState" placeholder="Optional State" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regPin" placeholder="Optional Pin Code" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regMobile" placeholder="Optional Mobile Number" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
           <div class="flex gap-1">
             <input id="regEmail" type="email" required placeholder="Email ID" class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-            <button type="button" id="verifyEmailBtn" class="px-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">5s Verify</button>
+            <button type="button" id="verifyEmailBtn" class="px-2.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold">Send verification email</button>
           </div>
-          <input id="regPasskey" required placeholder="Passkey (Special Authenticator)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regIdProof" required placeholder="ID Proof (Aadhaar / PAN)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regBankAcc" required placeholder="Bank Account Number" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regBankName" required placeholder="Bank Name" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-          <input id="regIfsc" required placeholder="IFSC Code" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regPasskey" placeholder="Optional Passkey (demo only)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regIdProof" placeholder="Optional ID Proof (do not enter sensitive data)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regBankAcc" placeholder="Optional Bank Account (do not enter)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regBankName" placeholder="Optional Bank Name" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+          <input id="regIfsc" placeholder="Optional IFSC (do not enter)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
           <select id="regDept" required class="bg-slate-950 border border-cyan-500/40 rounded-lg px-3 py-2 text-cyan-300 font-semibold">
             <option value="">-- Select Job Role / Department --</option>
             <option>Esports Pro Player / Content Creator</option>
@@ -756,10 +762,10 @@
 
       <!-- Login Form -->
       <form id="loginForm" class="space-y-3 text-xs hidden">
-        <input id="loginUser" required placeholder="Username (Email / Mobile No.)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input id="loginUser" required placeholder="Firebase email (demo accepts any username)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
         <input id="loginPass" type="password" required placeholder="Password" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
         <input id="loginOtp" placeholder="OTP / Passkey (Optional Demo)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold">Sign In with Cloud Verification</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold">Sign in with email and password</button>
       </form>
 
       <!-- Virtual ID Card Preview -->
@@ -911,6 +917,49 @@
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
     }
 
+    let cloudStatusText = 'Local demo • Firebase not configured';
+    window.iahApp = {
+      showToast,
+      setCloudStatus(message) {
+        cloudStatusText = message;
+        if (!appState.offlineSimulated) {
+          document.getElementById('offlineBadge').textContent = message;
+        }
+      },
+      getCloudStatus() {
+        return cloudStatusText;
+      },
+      isOfflineMode() {
+        return appState.offlineSimulated;
+      },
+      setFirebaseUser(user) {
+        const badge = document.getElementById('authStatusBadge');
+        const signOutButton = document.getElementById('signOutBtn');
+        if (!user) {
+          appState.user = null;
+          saveState();
+          badge.textContent = 'Guest Mode';
+          badge.classList.remove('hidden');
+          signOutButton.classList.add('hidden');
+          document.getElementById('virtualIdCard').classList.add('hidden');
+          return;
+        }
+
+        const name = user.displayName || user.email || 'Firebase member';
+        const department = user.department || 'Verified Member';
+        appState.user = { name, dept: department };
+        saveState();
+        badge.textContent = `${name} (${department.split(' ')[0]})`;
+        badge.classList.remove('hidden');
+        signOutButton.classList.remove('hidden');
+        document.getElementById('vidName').textContent = name;
+        document.getElementById('vidRole').textContent = department;
+        document.getElementById('vidCode').textContent = `ID: IAH-FB-${user.uid.slice(0, 8).toUpperCase()}`;
+        document.getElementById('vidQrSvg').innerHTML = buildQrSvg();
+        document.getElementById('virtualIdCard').classList.remove('hidden');
+      }
+    };
+
     // =========================================================================
     // 2. TOP-LEFT DRAWER & TABS
     // =========================================================================
@@ -960,7 +1009,7 @@
     // =========================================================================
     function animateLangGraph(query, onDone) {
       const status = document.getElementById('lgStatusLabel');
-      const steps = ['Ingesting Input...', 'NLP Intent Routing...', 'Querying 10T SQL & RAG...', 'Running Real-World Solver...', 'Synthesizing & Silent Training...'];
+      const steps = ['Reading Input...', 'Selecting a Scripted Response...', 'Loading Local Sample Data...', 'Preparing Demo Output...', 'Finishing Local Demo...'];
       let idx = 0;
       clearInterval(window._lgTimer);
       window._lgTimer = setInterval(() => {
@@ -973,7 +1022,7 @@
           clearInterval(window._lgTimer);
           setTimeout(() => {
             for (let i = 0; i < 5; i++) document.getElementById('lg-node-' + i).classList.remove('lg-node-active');
-            status.textContent = 'Completed • Silent NLP Updated';
+            status.textContent = 'Demo completed • No model training';
             onDone();
           }, 350);
         }
@@ -985,17 +1034,17 @@
       const lower = q.toLowerCase();
       let core = '';
       if (lower.includes('chc') || lower.includes('currency') || lower.includes('rate') || lower.includes('usd')) {
-        core = `Live Market Telemetry: 1 USD = ₹${RATES_TO_INR.USD.toFixed(2)}, 1 EUR = ₹${RATES_TO_INR.EUR.toFixed(2)}, 1 BTC = ₹${RATES_TO_INR.BTC.toLocaleString('en-IN')}, and 1 CHC (ChitraHarsha Crypto) = ₹125.00.`;
+        core = `Sample preset rates (not live market data): 1 USD = ₹${RATES_TO_INR.USD.toFixed(2)}, 1 EUR = ₹${RATES_TO_INR.EUR.toFixed(2)}, 1 BTC = ₹${RATES_TO_INR.BTC.toLocaleString('en-IN')}, and 1 CHC = ₹${RATES_TO_INR.CHC.toFixed(2)}.`;
       } else if (lower.includes('ps5') || lower.includes('pc') || lower.includes('mobile') || lower.includes('tournament')) {
-        core = `CHAVPK Esports Recommends: Enable 120Hz VRR on PS5, 240Hz Reflex Low-Latency on PC, and 5G QoS routing for Mobile cups. Bracket capacity is ready for 128 squads.`;
+        core = `Local demo suggestion: check your device display and network settings for the game you play. This site does not manage tournaments or validate equipment.`;
       } else if (lower.includes('sql') || lower.includes('department') || lower.includes('salary')) {
-        core = `10T SQL Summary: 330 active staff across 18+ departments (₹2.26 Crore/month, ₹27.12 Crore/year). Open the top-left ☰ Drawer → Enterprise to inspect the full ledger.`;
+        core = `The enterprise panel contains local sample data only; it is not connected to a SQL database or business records.`;
       } else {
-        core = `LangGraph Solver analyzed "${q}". Optimal path: verified via 10T SQL index + Quantum Blockchain shield. You can also test 3D Arena Modeling or Freemium UPI/CHC inside the top-left ☰ menu.`;
+        core = `This is a scripted local demo response to "${q}". No external AI, database, blockchain, payment, or cloud service was contacted.`;
       }
-      if (lang === 'hi') return `[हिन्दी अनुवाद] ${core} (सिस्टम ने आपके संवाद से चुपचाप NLP मॉडल को प्रशिक्षित किया।)`;
-      if (lang === 'sa') return `[संस्कृतम्] ${core} (क्रीडा-तेजस् AI-यन्त्रं स्वयमेव शिक्षितम्।)`;
-      if (lang === 'ja') return `[日本語] ${core} (NLPモデルはサイレント学習を完了しました。)`;
+      if (lang === 'hi') return `[हिन्दी अनुवाद डेमो] ${core}`;
+      if (lang === 'sa') return `[संस्कृतम् अनुवाद-डेमो] ${core}`;
+      if (lang === 'ja') return `[日本語の翻訳デモ] ${core}`;
       return core;
     }
 
@@ -1011,10 +1060,10 @@
 
       animateLangGraph(text, () => {
         appState.nlpCount += 1;
-        document.getElementById('nlpSilentCounter').textContent = `Silent NLP Training: ${appState.nlpCount.toLocaleString()} interactions`;
+        document.getElementById('nlpSilentCounter').textContent = `Demo interactions: ${appState.nlpCount.toLocaleString()}`;
         saveState();
         const reply = generateAgentReply(text);
-        box.innerHTML += `<div class="p-3 rounded-xl bg-slate-900 border border-cyan-500/25 text-slate-200"><strong class="text-cyan-300">LangGraph Agent:</strong> ${reply}</div>`;
+        box.innerHTML += `<div class="p-3 rounded-xl bg-slate-900 border border-cyan-500/25 text-slate-200"><strong class="text-cyan-300">Local Demo:</strong> ${reply}</div>`;
         box.scrollTop = box.scrollHeight;
       });
     });
@@ -1073,7 +1122,7 @@
       });
       saveState();
       renderVault();
-      showToast(`Compressed & stored ${files.length} file(s) in Cloud Vault.`);
+      showToast(`Demo only: ${files.length} file(s) were not uploaded; only metadata is stored in this browser.`);
     });
 
     // Camera Scan & GPS
@@ -1173,7 +1222,7 @@
 
     document.getElementById('toggleLiveTickBtn').addEventListener('click', (e) => {
       appState.liveCurrencyTick = !appState.liveCurrencyTick;
-      e.target.textContent = appState.liveCurrencyTick ? '● Live Monitoring: ON' : '○ Live Monitoring: PAUSED';
+      e.target.textContent = appState.liveCurrencyTick ? '● Simulated Ticker: ON' : '○ Simulated Ticker: PAUSED';
     });
 
     // =========================================================================
@@ -1196,7 +1245,7 @@
       const txt = document.getElementById('solverInput').value.trim() || 'Default regional scenario';
       const out = document.getElementById('solverOutput');
       out.classList.remove('hidden');
-      out.innerHTML = `<strong class="text-cyan-300">LangGraph Solver (${dom.toUpperCase()}):</strong> Analyzed "${txt.replace(/</g, '&lt;')}".<br/>• Action Plan: Deployed edge relay routing (-38% jitter), balanced 128-slot seed matrix, and synced telemetry to CHAVPK Cloud.`;
+      out.innerHTML = `<strong class="text-cyan-300">Local Solver Demo (${dom.toUpperCase()}):</strong> Prepared an illustrative response for "${txt.replace(/</g, '&lt;')}". No network changes, tournament operations, or cloud sync were performed.`;
     });
 
     // Three.js 3D Arena / Gear Modeler
@@ -1266,10 +1315,10 @@
     window.triggerPayment = function(plan, inrAmount, method) {
       playShankhSound();
       if (method === 'UPI') {
-        showToast(`ChitraHarsha VPK Pay: ₹${inrAmount} paid for ${plan}! (Shankh sound played)`);
+        showToast(`Demo only: no ₹${inrAmount} payment was processed for ${plan}.`);
       } else {
         const chc = (inrAmount / RATES_TO_INR.CHC).toFixed(2);
-        showToast(`Blockchain Crypto Settlement: ${chc} CHC confirmed for ${plan}!`);
+        showToast(`Demo only: no ${chc} CHC transfer was processed for ${plan}.`);
       }
     };
 
@@ -1278,17 +1327,16 @@
       appState.antiTheftArmed = !appState.antiTheftArmed;
       e.target.textContent = appState.antiTheftArmed ? 'Armed' : 'Standby';
       document.getElementById('antiTheftTop').textContent = appState.antiTheftArmed ? 'Armed' : 'Standby';
-      showToast(`Anti-Theft Geo-Lock ${appState.antiTheftArmed ? 'Armed' : 'Set to Standby'}.`);
+      showToast(`Local device-lock demo ${appState.antiTheftArmed ? 'enabled' : 'disabled'}; no device protection is active.`);
     });
     document.getElementById('forceSilentUpdateBtn').addEventListener('click', () => {
-      document.getElementById('sysVersion').textContent = 'v4.2.1-Quantum';
-      showToast('Silent Auto-Update complete: NLP weights & security rules refreshed.');
+      showToast('This is a static website. Update it by deploying a new build; no silent updater is installed.');
     });
     document.getElementById('toggleOfflineBtn').addEventListener('click', (e) => {
       appState.offlineSimulated = !appState.offlineSimulated;
       e.target.textContent = appState.offlineSimulated ? 'Go Online' : 'Simulate Offline';
-      document.getElementById('offlineBadge').textContent = appState.offlineSimulated ? 'OFFLINE MODE (Local Cache Active)' : 'Online & Offline Cache Ready';
-      showToast(appState.offlineSimulated ? 'Switched to Offline Mode — all local modules active.' : 'Restored Online Cloud Sync.');
+      document.getElementById('offlineBadge').textContent = appState.offlineSimulated ? 'Offline simulation • Firebase may stay connected' : cloudStatusText;
+      showToast(appState.offlineSimulated ? 'Switched to Offline Mode — local demo features remain available.' : 'Online mode restored. Firebase sync requires valid configuration.');
     });
 
     // =========================================================================
@@ -1316,7 +1364,7 @@
     };
 
     document.getElementById('verifyEmailBtn').addEventListener('click', () => {
-      showToast('5-Second Special Email Verification: Verified via CHAVPK Mail Shield!');
+      showToast('Demo only: no email was sent or verified. Configure Firebase to enable email verification.');
     });
 
     function buildQrSvg() {
@@ -1341,7 +1389,7 @@
       document.getElementById('vidCode').textContent = 'ID: CHAVPK-' + Math.floor(1000 + Math.random() * 9000);
       document.getElementById('vidQrSvg').innerHTML = buildQrSvg();
       document.getElementById('virtualIdCard').classList.remove('hidden');
-      showToast('Registered in Cloud Database & Virtual ID Card generated!');
+      showToast('Demo account created on this device only. No password or profile was sent to a cloud database.');
     });
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
@@ -1352,7 +1400,7 @@
       document.getElementById('authStatusBadge').textContent = name;
       document.getElementById('authStatusBadge').classList.remove('hidden');
       closeModal('authModal');
-      showToast(`Welcome back, ${name}! Passkey & OTP verified.`);
+      showToast(`Demo sign-in saved on this device only. No password or OTP was verified.`);
     });
 
     window.openPortalModal = function(type) {
@@ -1393,13 +1441,13 @@
             `).join('')}
           </div>`;
       } else if (type === 'creator') {
-        title.textContent = 'Social Media Content Creation & Page Hub';
-        body.innerHTML = `<p class="text-xs text-slate-300">Unified Creator &amp; Page Login for YouTube (@TheIAHEsports), Instagram, Facebook, Twitter/X, and LinkedIn. Upload Images, Long-Form Videos, and Shorts directly to the Cloud Vault.</p>
+        title.textContent = 'Social Media Hub Demo';
+        body.innerHTML = `<p class="text-xs text-slate-300">This is a navigation demo. Social sign-in, publishing, and cloud uploads are not connected; file metadata stays in this browser.</p>
           <div class="grid sm:grid-cols-2 gap-2 text-xs">
             ${['YouTube Channel & Creation', 'Instagram Account & Reels', 'Facebook Page & Studio', 'Twitter / X & LinkedIn'].map(p => `
               <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
                 <span class="font-semibold text-white">${p}</span>
-                <button type="button" onclick="showToast('Authenticated ${p} via Virtual Admin ID!')" class="px-2.5 py-1 rounded bg-cyan-500 text-slate-950 font-bold">Open</button>
+                <button type="button" onclick="showToast('Demo only: ${p} is not connected to a social account.')" class="px-2.5 py-1 rounded bg-cyan-500 text-slate-950 font-bold">Open</button>
               </div>`).join('')}
           </div>`;
       } else {
@@ -1423,8 +1471,8 @@
     window.openLegalModal = function(kind) {
       const map = {
         faqs: ['Frequently Asked Questions (FAQs)', '<div class="blog-prose"><p><strong>Q: Where is Enterprise Access &amp; Freemium?</strong><br/>A: Both are neatly organized inside the top-left ☰ Command Drawer to keep the main esports interface clean.</p><p><strong>Q: Is Download Client available?</strong><br/>A: Per current security policy, the Download Client option is hidden across all tiers, including paid users.</p></div>'],
-        privacy: ['Privacy Policy', '<div class="blog-prose"><p>The IAH Esports × The CHAVPK encrypts all user credentials, Aadhaar/PAN proofs, and uploaded media using Blockchain-verified hashing and Quantum-grade transport security.</p><p>We comply with Indian IT Act protocols and global safe-browsing standards with continuous dark-web monitoring.</p></div>'],
-        terms: ['Terms & Conditions', '<div class="blog-prose"><p>By accessing The IAH Esports &amp; CHAVPK Esports services, users agree to fair-play tournament guidelines across PC, PS5, and Mobile divisions.</p><p>All CHC and VPK Pay UPI transactions are final and logged immutably.</p></div>'],
+        privacy: ['Privacy Policy', '<div class="blog-prose"><p>This static demo stores selected preferences, display name, and file metadata in this browser. When configured, Firebase Authentication handles account credentials and Firebase Realtime Database stores the signed-in account display name, department, and presence. The current app does not upload registration ID/bank fields or selected files.</p><p>Do not enter sensitive personal or financial information. No blockchain, quantum encryption, compliance certification, or dark-web monitoring is provided by this demo.</p></div>'],
+        terms: ['Terms & Conditions', '<div class="blog-prose"><p>This site is a demonstration. Currency values, tournaments, AI responses, database presets, virtual IDs, and pricing are sample content only.</p><p>No CHC, UPI, crypto, subscription, or payroll transaction is processed by this app.</p></div>'],
         copyright: ['Copyrights & Trademarks', '<div class="blog-prose"><p>© 2026 The IAH Esports (Founded by Infinity Aggarwal Harshul) &amp; The ChitraHarshaVPK Ventures Pvt Ltd (Krīḍā-Tejas). All logos, AI workflows, and CHC branding are protected.</p></div>']
       };
       document.getElementById('infoModalTitle').textContent = map[kind][0];
@@ -1435,7 +1483,7 @@
 
     document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      showToast('Message received by The IAH Esports & CHAVPK support!');
+      showToast('Demo only: no message was sent. A support service is not configured.');
       e.target.reset();
     });
 
@@ -1446,13 +1494,18 @@
       renderEsports('all');
       renderVault();
       updateCurrency();
-      initCurrencyChart();
-      document.getElementById('nlpSilentCounter').textContent = `Silent NLP Training: ${appState.nlpCount.toLocaleString()} interactions`;
+      if (window.Chart) {
+        initCurrencyChart();
+      } else {
+        console.error('Chart.js is unavailable; currency values remain usable without the chart.');
+      }
+      document.getElementById('nlpSilentCounter').textContent = `Demo interactions: ${appState.nlpCount.toLocaleString()}`;
       if (appState.user) {
         document.getElementById('authStatusBadge').textContent = appState.user.name;
         document.getElementById('authStatusBadge').classList.remove('hidden');
       }
     });
   </script>
+  <script type="module" src="./firebase-app.js"></script>
 </body>
 </html>
